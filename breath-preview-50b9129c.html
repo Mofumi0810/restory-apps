@@ -14,55 +14,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F2EA; --card:#FFFFFF; --ink:#3B3A36; --sub:#7A766C; --line:#E2DCCF;
+  --bg:#F6F2EA; --card:#FFFFFF; --ink:#2E2D2A; --sub:#5E5A52; --line:#E2DCCF;
   --acc:#6E8B74; --acc-soft:#E4ECE5; --air:#8FB8D6;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:'Zen Maru Gothic',system-ui,sans-serif;
-  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.7}
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.7;font-size:17px}
 button{font-family:inherit;color:inherit;cursor:pointer}
 .screen{display:none}.screen.on{display:block}
 header{text-align:center;margin:8px 0 18px}
-.brand{font-size:11px;letter-spacing:.35em;color:var(--sub)}
-h1{font-size:21px;font-weight:700;margin-top:4px}
-.lead{font-size:13px;color:var(--sub);margin-top:4px}
-h2{font-size:14px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
+.brand{font-size:13px;letter-spacing:.35em;color:var(--sub)}
+h1{font-size:26px;font-weight:700;margin-top:4px}
+.lead{font-size:16px;color:var(--sub);margin-top:4px}
+h2{font-size:17px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
 .list{display:flex;flex-direction:column;gap:8px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
   background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%}
-.item .scene{font-size:15px;font-weight:700}
-.item .bn{font-size:12px;color:var(--sub)}
-.item .arrow{color:var(--acc);font-size:18px}
-.back{background:none;border:none;color:var(--sub);font-size:14px;padding:6px 0}
-.title{font-size:20px;font-weight:700;margin:6px 0 2px}
-.when{font-size:13px;color:var(--sub)}
+.item .scene{font-size:19px;font-weight:700}
+.item .bn{font-size:15px;color:var(--sub)}
+.item .arrow{color:var(--acc);font-size:22px}
+.back{background:none;border:none;color:var(--sub);font-size:17px;padding:6px 0}
+.title{font-size:25px;font-weight:700;margin:6px 0 2px}
+.when{font-size:16px;color:var(--sub)}
 .illust{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .illust img{display:block;width:100%;height:auto}
-.steps{padding:14px 16px;font-size:15px}
+.steps{padding:14px 16px;font-size:18px}
 .steps li{list-style:none;margin:4px 0}
-.note{font-size:12.5px;color:var(--sub);margin:-4px 2px 10px}
+.note{font-size:15px;color:var(--sub);margin:-4px 2px 10px}
 .go{display:block;width:100%;border:none;border-radius:999px;background:var(--acc);color:#fff;
-  font-size:17px;font-weight:700;letter-spacing:.2em;padding:15px}
+  font-size:20px;font-weight:700;letter-spacing:.2em;padding:17px}
 .go.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
 .row{display:flex;gap:8px;justify-content:center;margin:14px 0}
-.tgl{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12.5px;padding:8px 14px;color:var(--sub)}
+.tgl{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:15px;padding:10px 18px;color:var(--sub)}
 .tgl.on{border-color:var(--acc);color:var(--acc)}
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56vh}
 .orbwrap{width:min(70vw,280px);height:min(70vw,280px);display:flex;align-items:center;justify-content:center}
 .orb{width:100%;height:100%;border-radius:50%;transform:scale(.6);
   background:radial-gradient(circle at 40% 35%,#fff 0%,var(--acc-soft) 55%,#cfe0d3 100%);
   border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.phase{font-size:21px;font-weight:700;text-align:center;padding:0 14px;line-height:1.5}
-.count{font-size:15px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
-.cyc{margin-top:16px;font-size:13px;color:var(--sub)}
-.link{background:none;border:none;color:var(--acc);font-size:14px;text-decoration:underline;margin-top:10px}
+.phase{font-size:27px;font-weight:700;text-align:center;padding:0 14px;line-height:1.5}
+.count{font-size:20px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.cyc{margin-top:16px;font-size:16px;color:var(--sub)}
+.link{background:none;border:none;color:var(--acc);font-size:17px;text-decoration:underline;margin-top:10px}
 .end{text-align:center;padding:30px 6px}
-.end .big{font-size:22px;font-weight:700}
-.bridge{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font-size:14.5px}
+.end .big{font-size:27px;font-weight:700}
+.bridge{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font-size:17px}
 .bridge a{display:inline-block;margin-top:10px;color:var(--acc);font-weight:700}
-.safety{font-size:11.5px;color:var(--sub);text-align:center;margin-top:22px}
-.sig{text-align:center;font-size:10.5px;letter-spacing:.3em;color:#b9b3a6;margin-top:10px}
+.safety{font-size:14px;color:var(--sub);text-align:center;margin-top:22px}
+.sig{text-align:center;font-size:12.5px;letter-spacing:.3em;color:#b9b3a6;margin-top:10px}
 @media (prefers-reduced-motion: reduce){.orb{transition:none!important}}
 </style>
 </head>
@@ -202,19 +202,52 @@ function openDetail(b){
   show('detail');
 }
 function syncVoice(){$('voiceBtn').textContent='声 '+(voiceOn?'ON':'OFF');$('voiceBtn').classList.toggle('on',voiceOn);}
-$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn){speechSynthesis.cancel();if(curAudio)curAudio.pause();}};
+$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)stopVoice();};
 $('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'OFF');$('vibBtn').classList.toggle('on',vib);if(vib&&navigator.vibrate)navigator.vibrate(40);};
 
 /* 音声ガイド：VOICEVOX（夜語トバリ）で書き出した audio/NN.wav を鳴らす。ファイルが無いときだけブラウザの読み上げ */
 const VOICE_MAP={"はじめます": "01", "おつかれさま": "02", "1": "03", "2": "04", "3": "05", "4": "06", "5": "07", "6": "08", "7": "09", "8": "10", "9": "11", "10": "12", "鼻から吸って": "13", "もう少しだけ吸い足す": "14", "口から、長〜く吐く": "15", "鼻から、静かに吸って": "16", "少しだけ吸い足す": "17", "音を出さずに、細く吐く": "18", "耳をふさいで、鼻から吸って": "19", "口を閉じて、「んー」と吐く": "20", "止めて": "21", "口から、ふーっと吐く": "22", "吸って": "23", "吐いて": "24", "舌から、すーっと吸って": "25", "口を閉じて、鼻から吐く": "26", "鼻から、大きく吸って": "27", "舌を出して、はーっと吐ききる": "28", "右をふさいで、左から吸って": "29", "左をふさいで、右から吐く": "30", "そのまま右から吸って": "31", "右をふさいで、左から吐く": "32", "ゆっくり吐く": "33", "吸って、お腹をふくらませる": "34", "吐いて、お腹をへこませる": "35"};
-let curAudio=null;
+/* スマホでは、タップのあと時間をおいて new Audio() を鳴らすと止められる。
+   「はじめる」を押した瞬間に AudioContext を起こし、声を全部読み込んでおいて、そこから鳴らす */
+let curAudio=null, actx=null, curSrc=null;
+const BUF={}, LOADING={};
+function unlockAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!actx)actx=new AC();
+  if(actx.state==='suspended')actx.resume();
+  const s=actx.createBufferSource();s.buffer=actx.createBuffer(1,1,22050);s.connect(actx.destination);s.start(0);
+}
+function loadVoice(n){
+  if(!actx||BUF[n]||LOADING[n])return LOADING[n];
+  LOADING[n]=fetch('audio/'+n+'.wav').then(r=>r.arrayBuffer())
+    .then(ab=>new Promise((ok,ng)=>actx.decodeAudioData(ab,ok,ng)))
+    .then(b=>{BUF[n]=b;}).catch(()=>{});
+  return LOADING[n];
+}
+function preloadFor(b){
+  const keys=['はじめます','おつかれさま'];
+  b.phases.forEach(p=>keys.push(p[0].replace('{n}','').replace(/…/g,'').trim()));
+  if(b.count)for(let i=1;i<=10;i++)keys.push(String(i));
+  keys.forEach(k=>{const n=VOICE_MAP[k];if(n)loadVoice(n);});
+}
+function stopVoice(){
+  if(curSrc){try{curSrc.stop();}catch(e){}curSrc=null;}
+  if(curAudio){curAudio.pause();curAudio=null;}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+}
 function say(t){
   if(!voiceOn)return;
   const key=t.replace(/…/g,'').trim();
-  if(curAudio){curAudio.pause();curAudio=null;}
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  stopVoice();
   const n=VOICE_MAP[key];
-  if(n){const a=new Audio('audio/'+n+'.wav');curAudio=a;a.play().catch(()=>tts(key));a.onerror=()=>tts(key);return;}
+  if(n&&actx){
+    const play=()=>{const s=actx.createBufferSource();s.buffer=BUF[n];s.connect(actx.destination);s.start(0);curSrc=s;};
+    if(BUF[n]){play();return;}
+    const p=loadVoice(n);
+    if(p){p.then(()=>{if(running||key==='おつかれさま'){if(BUF[n])play();}});return;}
+  }
+  if(n){const a=new Audio('audio/'+n+'.wav');curAudio=a;a.play().catch(()=>tts(key));return;}
   tts(key);
 }
 function tts(t){
@@ -224,8 +257,8 @@ function tts(t){
   speechSynthesis.speak(u);
 }
 
-$('startBtn').onclick=start;
-$('againBtn').onclick=start;
+$('startBtn').onclick=()=>{unlockAudio();preloadFor(cur);start();};
+$('againBtn').onclick=()=>{unlockAudio();preloadFor(cur);start();};
 $('stopBtn').onclick=()=>{stop();show('detail')};
 $('howBtn').onclick=()=>{stop();show('detail')};
 
@@ -253,7 +286,7 @@ function start(){
   }
   setTimeout(step,1200);
 }
-function stop(){running=false;clearTimeout(timer);clearInterval(tick);if(curAudio){curAudio.pause();curAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}
+function stop(){running=false;clearTimeout(timer);clearInterval(tick);stopVoice();}
 function finish(){stop();say('おつかれさま');show('end');}
 $('courseLink').href=COURSE_URL;
 </script>
