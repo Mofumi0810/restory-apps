@@ -120,6 +120,7 @@ h2.b{color:var(--gold)}
     <div class="cyc" id="cyc"></div>
     <button class="link" id="howBtn">やり方を見る</button>
   </div>
+  <div class="row"><button class="tgl on" id="runVoiceBtn">声を切る</button></div>
   <button class="go ghost" id="stopBtn">とめる</button>
 </section>
 
@@ -218,8 +219,10 @@ function openDetail(b){
   voiceOn=b.voice!==false; syncVoice();
   show('detail');
 }
-function syncVoice(){$('voiceBtn').textContent='声 '+(voiceOn?'ON':'OFF');$('voiceBtn').classList.toggle('on',voiceOn);}
+function syncVoice(){$('voiceBtn').textContent='声 '+(voiceOn?'ON':'OFF');$('voiceBtn').classList.toggle('on',voiceOn);
+  $('runVoiceBtn').textContent=voiceOn?'声を切る':'声を出す';$('runVoiceBtn').classList.toggle('on',voiceOn);}
 $('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)stopVoice();};
+$('runVoiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)stopVoice();};
 $('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'OFF');$('vibBtn').classList.toggle('on',vib);if(vib&&navigator.vibrate)navigator.vibrate(40);};
 
 /* 音声ガイド：VOICEVOX（夜語トバリ）で書き出した audio/NN.wav を鳴らす。ファイルが無いときだけブラウザの読み上げ */
@@ -227,6 +230,9 @@ const VOICE_MAP={"はじめます": "01", "おつかれさま": "02", "1": "03",
 /* 声：<audio> を1つだけ使い回す。「はじめる」を押した瞬間に1回鳴らしておくと、そのあとも同じ要素で鳴らせる。
    （Web Audio は iPhone のマナーモードで音が出ないので使わない） */
 const player=new Audio(); player.preload='auto';
+const AFTER={'20':'36'}; /* 20 の声が終わったら 36（んーー）を続ける */
+let nextClip=null;
+player.addEventListener('ended',()=>{if(nextClip&&voiceOn&&running){const n=nextClip;nextClip=null;player.src='audio/'+n+'.wav';player.play().catch(()=>{});}else{nextClip=null;}});
 let curAudio=null;
 function unlockAudio(){
   player.muted=!voiceOn; player.src='audio/01.wav';
@@ -234,6 +240,7 @@ function unlockAudio(){
 }
 function preloadFor(b){}
 function stopVoice(){
+  nextClip=null;
   try{player.pause();}catch(e){}
   if('speechSynthesis' in window)speechSynthesis.cancel();
 }
@@ -244,6 +251,7 @@ function say(t){
   const n=VOICE_MAP[key];
   if(n){
     try{player.pause();}catch(e){}
+    nextClip=AFTER[n]||null;
     player.src='audio/'+n+'.wav';
     player.currentTime=0;
     player.play().catch(()=>tts(key));
