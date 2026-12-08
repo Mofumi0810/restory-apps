@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Re:Story 呼吸 — イライラの場面で選ぶ呼吸</title>
+<link rel="manifest" href="manifest-breath.webmanifest">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="呼吸">
+<link rel="apple-touch-icon" href="icon-breath-apple.png">
+<link rel="icon" type="image/png" href="icon-breath-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFFFF; --ink:#3B3A36; --sub:#7A766C; --line:#E2DCCF;
+  --acc:#6E8B74; --acc-soft:#E4ECE5; --air:#8FB8D6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Zen Maru Gothic',system-ui,sans-serif;
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.7}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.screen{display:none}.screen.on{display:block}
+header{text-align:center;margin:8px 0 18px}
+.brand{font-size:11px;letter-spacing:.35em;color:var(--sub)}
+h1{font-size:21px;font-weight:700;margin-top:4px}
+.lead{font-size:13px;color:var(--sub);margin-top:4px}
+h2{font-size:14px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%}
+.item .scene{font-size:15px;font-weight:700}
+.item .bn{font-size:12px;color:var(--sub)}
+.item .arrow{color:var(--acc);font-size:18px}
+.back{background:none;border:none;color:var(--sub);font-size:14px;padding:6px 0}
+.title{font-size:20px;font-weight:700;margin:6px 0 2px}
+.when{font-size:13px;color:var(--sub)}
+.illust{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.illust img{display:block;width:100%;height:auto}
+.steps{padding:14px 16px;font-size:15px}
+.steps li{list-style:none;margin:4px 0}
+.note{font-size:12.5px;color:var(--sub);margin:-4px 2px 10px}
+.go{display:block;width:100%;border:none;border-radius:999px;background:var(--acc);color:#fff;
+  font-size:17px;font-weight:700;letter-spacing:.2em;padding:15px}
+.go.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+.row{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.tgl{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12.5px;padding:8px 14px;color:var(--sub)}
+.tgl.on{border-color:var(--acc);color:var(--acc)}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56vh}
+.orbwrap{width:min(70vw,280px);height:min(70vw,280px);display:flex;align-items:center;justify-content:center}
+.orb{width:100%;height:100%;border-radius:50%;transform:scale(.6);
+  background:radial-gradient(circle at 40% 35%,#fff 0%,var(--acc-soft) 55%,#cfe0d3 100%);
+  border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phase{font-size:21px;font-weight:700;text-align:center;padding:0 14px;line-height:1.5}
+.count{font-size:15px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.cyc{margin-top:16px;font-size:13px;color:var(--sub)}
+.link{background:none;border:none;color:var(--acc);font-size:14px;text-decoration:underline;margin-top:10px}
+.end{text-align:center;padding:30px 6px}
+.end .big{font-size:22px;font-weight:700}
+.bridge{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font-size:14.5px}
+.bridge a{display:inline-block;margin-top:10px;color:var(--acc);font-weight:700}
+.safety{font-size:11.5px;color:var(--sub);text-align:center;margin-top:22px}
+.sig{text-align:center;font-size:10.5px;letter-spacing:.3em;color:#b9b3a6;margin-top:10px}
+@media (prefers-reduced-motion: reduce){.orb{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 ホーム：場面で選ぶ -->
+<section class="screen on" id="home">
+  <header>
+    <div class="brand">Re:Story</div>
+    <h1>イライラの場面で選ぶ呼吸</h1>
+    <p class="lead">いまの自分に近いものを、1つ選んでください</p>
+  </header>
+  <h2>いま、しのぎたい</h2>
+  <div class="list" id="listA"></div>
+  <h2>ふだんから、押されにくい体に</h2>
+  <div class="list" id="listB"></div>
+  <p class="safety">くらっとしたら、ふつうの呼吸に戻して休んでください。<br>医療の代わりではありません。</p>
+  <div class="sig">BLUELOOM ／ 青鳥あおい</div>
+</section>
+
+<!-- 2 呼吸の説明：イラスト＋はじめる -->
+<section class="screen" id="detail">
+  <button class="back" data-go="home">← 場面にもどる</button>
+  <div class="title" id="dTitle"></div>
+  <div class="when" id="dWhen"></div>
+  <div class="illust" id="dIllust"></div>
+  <p class="note" id="dNote"></p>
+  <button class="go" id="startBtn">はじめる</button>
+  <div class="row">
+    <button class="tgl on" id="voiceBtn">声 ON</button>
+    <button class="tgl" id="vibBtn">振動 OFF</button>
+  </div>
+</section>
+
+<!-- 3 呼吸中：ふくらむ円と声だけ -->
+<section class="screen" id="run">
+  <div class="stage">
+    <div class="orbwrap"><div class="orb" id="orb"><div class="phase" id="phase"></div><div class="count" id="count"></div></div></div>
+    <div class="cyc" id="cyc"></div>
+    <button class="link" id="howBtn">やり方を見る</button>
+  </div>
+  <button class="go ghost" id="stopBtn">とめる</button>
+</section>
+
+<!-- 4 おわり -->
+<section class="screen" id="end">
+  <div class="end">
+    <div class="big">おつかれさま</div>
+    <p class="lead">肩を一度、下ろしてください。</p>
+    <div class="bridge">
+      呼吸で、爆発の瞬間はしのげます。<br>
+      でも、同じ場面でまたアラームは鳴ります。<br>
+      <b>なぜ鳴るのか。</b>あなたの「怒りスイッチ」を見つけるのが、講座A（Udemy）です。<br>
+      <a href="#" id="courseLink" target="_blank" rel="noopener">→ 講座Aを見る</a>
+    </div>
+    <div class="row" style="margin-top:22px">
+      <button class="tgl" id="againBtn">もう一度</button>
+      <button class="tgl" data-go="home">ほかの呼吸</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* 講座Aのリンク（決まったら入れる） */
+const COURSE_URL = '#';
+/* イラスト：ため息呼吸は ChatGPT 製の画像を img/01_sigh.png に置く。ほかは Gamma で作った画像 */
+const G = 'https://cdn.gamma.app/rt0qak7cglyk0i6/design-anything/';
+
+const BREATHS = [
+ {id:'sigh', group:'A', scene:'カッとなる直前', name:'ため息呼吸', img:'img/01_sigh.png',
+  steps:['鼻から吸う','もう少しだけ吸い足す','口から長〜く吐く'],
+  phases:[['鼻から吸って',2.5,1.0],['もう少しだけ吸い足す',1.5,1.1],['口から、長〜く吐く',6,.6]], cycles:3},
+ {id:'reset', group:'A', scene:'職場・家族の前で、バレずに', name:'ため息呼吸（30秒リセット）', img:'img/01_sigh.png',
+  steps:['鼻から吸う','もう少しだけ吸い足す','口から長〜く吐く'],
+  note:'目は開けたまま、音を出さずに細く吐きます。声はイヤホンで。',
+  phases:[['鼻から、静かに吸って',2.5,1.0],['少しだけ吸い足す',1.5,1.08],['音を出さずに、細く吐く',6,.6]], cycles:2, voice:false},
+ {id:'bhramari', group:'A', scene:'頭がぐるぐる止まらない', name:'ブラマリ（蜂の呼吸）', img:G+'OjSdr4mdkuIXIY32L6mBk/xvKTFPn1hOywX3GwBIFev.jpg',
+  steps:['耳をふさいで、鼻から吸う','口を閉じて「んー」と吐く','頭や胸の響きを感じる'],
+  phases:[['耳をふさいで、鼻から吸って',4,1.0],['口を閉じて、「んー」と吐く',8,.6]], cycles:5},
+ {id:'478', group:'A', scene:'眠れない夜', name:'4-7-8呼吸', img:G+'QjkipRREk0hP3FFCGkjZt/SOELLKqZnGIfG8odGmn74.jpg',
+  steps:['鼻から4つで吸う','7つ止める','口から8つで吐く'],
+  phases:[['鼻から吸って',4,1.0],['止めて',7,1.0],['口から、ふーっと吐く',8,.6]], cycles:4},
+ {id:'susoku', group:'A', scene:'眠れない夜（数えたい人）', name:'数息観', img:G+'Zv9YEy4xqc5ht3Zhp1l1j/d0EscddIqizE60MAHI68p.jpg',
+  steps:['目を閉じて楽に座る','吐くたびに1つ数える','10まで来たら1に戻る'],
+  phases:[['吸って',4,.95],['吐いて… {n}',6,.65]], cycles:10, count:true},
+ {id:'box', group:'A', scene:'固まって声が出ない', name:'ボックス呼吸', img:G+'VVKc6w3tAqiyoFuAIjFAF/vV8IEaytyBHaXb8Riun-u.jpg',
+  steps:['足の裏を床につける','吸う・止める・吐く・止める（各4つ）','四角を4周'],
+  phases:[['吸って',4,1.0],['止めて',4,1.0],['吐いて',4,.6],['止めて',4,.6]], cycles:4},
+ {id:'sitali', group:'A', scene:'体がカーッと熱い・ほてる', name:'シータリー（冷ます呼吸）', img:G+'9LNf8E3Pp6rhCjiOGsxZR/4uABxfSNcT6P5IMS1aGBK.jpg',
+  steps:['舌を丸めてストローに','舌から、すーっと吸う','口を閉じて鼻から吐く'],
+  note:'舌が丸まらない人は、歯のすき間から吸ってもOK。',
+  phases:[['舌から、すーっと吸って',4,1.0],['口を閉じて、鼻から吐く',6,.6]], cycles:5},
+ {id:'lion', group:'A', scene:'吐き出したい（一人の場所で）', name:'ライオンの呼吸', img:G+'c4pE20gK9HnT7TPi4OFuA/Q6U8m230Nz6iW0shAQPQA.jpg',
+  steps:['手を膝に、指を広げる','鼻から吸う','舌を出して「はーっ」と吐ききる'],
+  phases:[['鼻から、大きく吸って',4,1.05],['舌を出して、はーっと吐ききる',3,.55]], cycles:3},
+ {id:'nadi', group:'A', scene:'胸がざわざわ落ち着かない', name:'交互鼻呼吸', img:G+'EaEkKVk5POp3i8r5DpHb1/zSV8dVio_0L9Xwt6Lhh8a.jpg',
+  steps:['右をふさいで左から吸う','左をふさいで右から吐く','右から吸って左から吐く'],
+  phases:[['右をふさいで、左から吸って',4,1.0],['左をふさいで、右から吐く',6,.6],['そのまま右から吸って',4,1.0],['右をふさいで、左から吐く',6,.6]], cycles:5},
+ {id:'long', group:'B', scene:'吸うより長く吐く', name:'ロングエクスヘイル', img:G+'GUiv7dkLEPhXZgHZwJ0pw/bkt8zsLwQTA4SXIr5yFqt.jpg',
+  steps:['鼻から4つで吸う','8つでゆっくり吐く','吐く方を2倍に'],
+  phases:[['鼻から吸って',4,1.0],['ゆっくり吐く',8,.6]], cycles:8},
+ {id:'coherent', group:'B', scene:'同じリズムで整える', name:'コヒーレント呼吸', img:G+'4ElVWW6zPpwCpWSrWt2fM/FWXorplOCCJFXsPjlc012.jpg',
+  steps:['鼻から5つで吸う','鼻から5つで吐く','同じリズムで3〜5分'],
+  phases:[['吸って',5,1.0],['吐いて',5,.6]], cycles:18},
+ {id:'belly', group:'B', scene:'お腹で、ゆったり', name:'腹式呼吸', img:G+'ikhwhfHsd909n8GdESh6R/mkhMBhONw1H0kJGaPpY0k.jpg',
+  steps:['お腹と胸に手を置く','吸って、お腹をふくらませる','吐いて、お腹をへこませる'],
+  phases:[['吸って、お腹をふくらませる',4,1.0],['吐いて、お腹をへこませる',6,.6]], cycles:8},
+];
+
+const $=id=>document.getElementById(id);
+let cur=null, running=false, timer=null, tick=null, voiceOn=true, vib=false;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();show(b.dataset.go)});
+
+BREATHS.forEach(b=>{
+  const el=document.createElement('button');el.className='item';
+  el.innerHTML=b.group==='A'
+   ?`<span><span class="scene">${b.scene}</span><br><span class="bn">${b.name}</span></span><span class="arrow">›</span>`
+   :`<span><span class="scene">${b.name}</span><br><span class="bn">${b.scene}</span></span><span class="arrow">›</span>`;
+  el.onclick=()=>openDetail(b);
+  $(b.group==='A'?'listA':'listB').appendChild(el);
+});
+
+function illustHTML(b){
+  const steps='<ol class="steps">'+b.steps.map((s,i)=>`<li>${'①②③'[i]} ${s}</li>`).join('')+'</ol>';
+  return `<img src="${b.img}" alt="${b.name}のやり方" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.fb))" data-fb='${steps.replace(/'/g,"&#39;")}'>`;
+}
+function openDetail(b){
+  cur=b;
+  $('dTitle').textContent=b.name;
+  $('dWhen').textContent=b.group==='A'?'こんなとき：'+b.scene:b.scene;
+  $('dIllust').innerHTML=illustHTML(b);
+  $('dNote').textContent=b.note||'';
+  voiceOn=b.voice!==false; syncVoice();
+  show('detail');
+}
+function syncVoice(){$('voiceBtn').textContent='声 '+(voiceOn?'ON':'OFF');$('voiceBtn').classList.toggle('on',voiceOn);}
+$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)speechSynthesis.cancel();};
+$('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'OFF');$('vibBtn').classList.toggle('on',vib);if(vib&&navigator.vibrate)navigator.vibrate(40);};
+
+/* 音声ガイド：いまはブラウザの読み上げ。みきさんの声を録ったら差し替える */
+function say(t){
+  if(!voiceOn||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/[〜…]/g,''));u.lang='ja-JP';u.rate=.85;u.pitch=1;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ja'));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+
+$('startBtn').onclick=start;
+$('againBtn').onclick=start;
+$('stopBtn').onclick=()=>{stop();show('detail')};
+$('howBtn').onclick=()=>{stop();show('detail')};
+
+function start(){
+  const b=cur; running=true; show('run');
+  let cycle=0, pi=0; const orb=$('orb');
+  orb.style.transition='none'; orb.style.transform='scale(.6)';
+  say('はじめます');
+  function step(){
+    if(!running)return;
+    if(pi>=b.phases.length){pi=0;cycle++;}
+    if(cycle>=b.cycles){finish();return;}
+    const [label,sec,scale]=b.phases[pi];
+    const n=(cycle%10)+1;
+    const text=label.replace('{n}',b.count?n:'');
+    $('phase').textContent=text;
+    $('cyc').textContent=b.count?'':(cycle+1)+' / '+b.cycles+' 回';
+    say(b.count&&label.includes('{n}')?String(n):text);
+    if(vib&&navigator.vibrate)navigator.vibrate(scale<.8?[40,60,40]:40);
+    requestAnimationFrame(()=>{orb.style.transition='transform '+sec+'s cubic-bezier(.4,.1,.3,1)';orb.style.transform='scale('+scale+')';});
+    const t0=performance.now(); clearInterval(tick);
+    $('count').textContent=Math.ceil(sec);
+    tick=setInterval(()=>{const r=(sec*1000-(performance.now()-t0))/1000;if(r>0)$('count').textContent=Math.ceil(r);},100);
+    clearTimeout(timer); timer=setTimeout(()=>{pi++;step();},sec*1000);
+  }
+  setTimeout(step,1200);
+}
+function stop(){running=false;clearTimeout(timer);clearInterval(tick);if('speechSynthesis' in window)speechSynthesis.cancel();}
+function finish(){stop();say('おつかれさま');show('end');}
+$('courseLink').href=COURSE_URL;
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
