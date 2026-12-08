@@ -6,63 +6,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Re:Story 呼吸 — イライラの場面で選ぶ呼吸</title>
 <link rel="manifest" href="manifest-breath.webmanifest">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#141b2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="呼吸">
 <link rel="apple-touch-icon" href="icon-breath-apple.png">
 <link rel="icon" type="image/png" href="icon-breath-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* 見た目は、最初に作った呼吸アプリ（breath.html）に合わせる：夜の紺・明朝の見出し・糸の青 */
 :root{
-  --bg:#F6F2EA; --card:#FFFFFF; --ink:#2E2D2A; --sub:#5E5A52; --line:#E2DCCF;
-  --acc:#6E8B74; --acc-soft:#E4ECE5; --air:#8FB8D6;
+  --night:#141b2e; --night2:#1c2540; --card:#222c4a; --card2:#28345a;
+  --thread:#7fa8d9; --thread-dim:#3a4a6e;
+  --ink:#eef2f8; --ink-dim:#b4bed2; --accent:#c9d9f0; --gold:#e6c98a;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:'Zen Maru Gothic',system-ui,sans-serif;
-  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.7;font-size:17px}
+body{
+  background:radial-gradient(120% 90% at 50% 0%, var(--night2) 0%, var(--night) 60%) fixed;
+  color:var(--ink);font-family:'Zen Kaku Gothic New',system-ui,sans-serif;
+  padding:20px 16px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;
+  line-height:1.7;font-size:19px;
+}
 button{font-family:inherit;color:inherit;cursor:pointer}
 .screen{display:none}.screen.on{display:block}
-header{text-align:center;margin:8px 0 18px}
-.brand{font-size:13px;letter-spacing:.35em;color:var(--sub)}
-h1{font-size:26px;font-weight:700;margin-top:4px}
-.lead{font-size:16px;color:var(--sub);margin-top:4px}
-h2{font-size:17px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
-.list{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%}
-.item .scene{font-size:19px;font-weight:700}
-.item .bn{font-size:15px;color:var(--sub)}
-.item .arrow{color:var(--acc);font-size:22px}
-.back{background:none;border:none;color:var(--sub);font-size:17px;padding:6px 0}
-.title{font-size:25px;font-weight:700;margin:6px 0 2px}
-.when{font-size:16px;color:var(--sub)}
-.illust{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+header{text-align:center;margin:10px 0 20px}
+.brand{font-size:14px;letter-spacing:.35em;color:var(--ink-dim)}
+h1{font-family:'Shippori Mincho',serif;font-weight:600;font-size:28px;letter-spacing:.08em;margin-top:6px;color:var(--accent);line-height:1.5}
+.lead{font-size:18px;color:var(--ink-dim);margin-top:6px}
+h2{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:600;color:var(--thread);margin:28px 0 12px;letter-spacing:.08em}
+h2.b{color:var(--gold)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--thread-dim);border-left:6px solid var(--thread);
+  border-radius:16px;padding:16px 16px}
+.item.b{border-left-color:var(--gold)}
+.item .ic{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:28px}
+.item .txt{flex:1 1 auto}
+.item .scene{display:block;font-size:21px;font-weight:700;color:var(--ink);line-height:1.45}
+.item .bn{display:block;font-size:17px;color:var(--ink-dim);margin-top:2px}
+.item .arrow{color:var(--thread);font-size:28px}
+.back{background:none;border:none;color:var(--ink-dim);font-size:19px;padding:6px 0}
+.title{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:600;color:var(--accent);margin:8px 0 4px}
+.when{font-size:18px;color:var(--ink-dim)}
+.illust{margin:16px 0;background:#f6f2ea;color:#2e2d2a;border-radius:16px;overflow:hidden}
 .illust img{display:block;width:100%;height:auto}
-.steps{padding:14px 16px;font-size:18px}
-.steps li{list-style:none;margin:4px 0}
-.note{font-size:15px;color:var(--sub);margin:-4px 2px 10px}
-.go{display:block;width:100%;border:none;border-radius:999px;background:var(--acc);color:#fff;
-  font-size:20px;font-weight:700;letter-spacing:.2em;padding:17px}
-.go.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
-.row{display:flex;gap:8px;justify-content:center;margin:14px 0}
-.tgl{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:15px;padding:10px 18px;color:var(--sub)}
-.tgl.on{border-color:var(--acc);color:var(--acc)}
-.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56vh}
-.orbwrap{width:min(70vw,280px);height:min(70vw,280px);display:flex;align-items:center;justify-content:center}
-.orb{width:100%;height:100%;border-radius:50%;transform:scale(.6);
-  background:radial-gradient(circle at 40% 35%,#fff 0%,var(--acc-soft) 55%,#cfe0d3 100%);
-  border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.phase{font-size:27px;font-weight:700;text-align:center;padding:0 14px;line-height:1.5}
-.count{font-size:20px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
-.cyc{margin-top:16px;font-size:16px;color:var(--sub)}
-.link{background:none;border:none;color:var(--acc);font-size:17px;text-decoration:underline;margin-top:10px}
+.steps{padding:16px 18px;font-size:20px}
+.steps li{list-style:none;margin:6px 0}
+.note{font-size:17px;color:var(--ink-dim);margin:-4px 2px 12px}
+.go{display:block;width:100%;font-family:'Shippori Mincho',serif;font-weight:600;font-size:22px;letter-spacing:.25em;
+  padding:18px;border-radius:999px;border:1px solid var(--thread);color:var(--night);
+  background:linear-gradient(180deg,var(--accent),var(--thread))}
+.go.ghost{background:transparent;color:var(--ink-dim);border-color:var(--thread-dim)}
+.row{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.tgl{border:1px solid var(--thread-dim);background:transparent;border-radius:999px;font-size:17px;padding:12px 20px;color:var(--ink-dim)}
+.tgl.on{border-color:var(--thread);color:var(--ink);background:rgba(127,168,217,.12)}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58vh}
+.orbwrap{position:relative;width:min(84vw,340px);height:min(84vw,340px);display:flex;align-items:center;justify-content:center}
+.label{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:0 8px}
+.orb{position:absolute;inset:0;border-radius:50%;transform:scale(.6);
+  background:radial-gradient(circle at 38% 32%, rgba(201,217,240,.40), rgba(127,168,217,.14) 60%, rgba(127,168,217,.04));
+  border:2px solid rgba(127,168,217,.55)}
+.phase{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:600;letter-spacing:.02em;text-align:center;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(20,27,46,.8)}
+.count{font-size:24px;color:var(--accent);margin-top:4px;font-variant-numeric:tabular-nums}
+.cyc{margin-top:18px;font-size:18px;color:var(--ink-dim);letter-spacing:.1em}
+.link{background:none;border:none;color:var(--thread);font-size:18px;text-decoration:underline;margin-top:12px}
 .end{text-align:center;padding:30px 6px}
-.end .big{font-size:27px;font-weight:700}
-.bridge{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font-size:17px}
-.bridge a{display:inline-block;margin-top:10px;color:var(--acc);font-weight:700}
-.safety{font-size:14px;color:var(--sub);text-align:center;margin-top:22px}
-.sig{text-align:center;font-size:12.5px;letter-spacing:.3em;color:#b9b3a6;margin-top:10px}
+.end .big{font-family:'Shippori Mincho',serif;font-size:32px;font-weight:600;color:var(--accent)}
+.bridge{margin-top:24px;background:var(--card);border:1px solid var(--thread-dim);border-radius:16px;padding:20px;text-align:left;font-size:19px}
+.bridge b{color:var(--accent)}
+.bridge a{display:inline-block;margin-top:12px;color:var(--thread);font-weight:700}
+.safety{font-size:16px;color:var(--ink-dim);text-align:center;margin-top:26px}
+.sig{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--thread-dim);margin-top:12px}
 @media (prefers-reduced-motion: reduce){.orb{transition:none!important}}
 </style>
 </head>
@@ -77,7 +92,7 @@ h2{font-size:17px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
   </header>
   <h2>いま、しのぎたい</h2>
   <div class="list" id="listA"></div>
-  <h2>ふだんから、押されにくい体に</h2>
+  <h2 class="b">ふだんから、押されにくい体に</h2>
   <div class="list" id="listB"></div>
   <p class="safety">くらっとしたら、ふつうの呼吸に戻して休んでください。<br>医療の代わりではありません。</p>
   <div class="sig">BLUELOOM ／ 青鳥あおい</div>
@@ -101,7 +116,7 @@ h2{font-size:17px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
 <!-- 3 呼吸中：ふくらむ円と声だけ -->
 <section class="screen" id="run">
   <div class="stage">
-    <div class="orbwrap"><div class="orb" id="orb"><div class="phase" id="phase"></div><div class="count" id="count"></div></div></div>
+    <div class="orbwrap"><div class="orb" id="orb"></div><div class="label"><div class="phase" id="phase"></div><div class="count" id="count"></div></div></div>
     <div class="cyc" id="cyc"></div>
     <button class="link" id="howBtn">やり方を見る</button>
   </div>
@@ -173,6 +188,7 @@ const BREATHS = [
   phases:[['吸って、お腹をふくらませる',4,1.0],['吐いて、お腹をへこませる',6,.6]], cycles:8},
 ];
 
+const ICON={sigh:'💨',reset:'🤫',bhramari:'🐝',478:'🌙',susoku:'🔢',box:'🧊',sitali:'❄️',lion:'🦁',nadi:'🌊',long:'🍃',coherent:'〰️',belly:'🫧'};
 const $=id=>document.getElementById(id);
 let cur=null, running=false, timer=null, tick=null, voiceOn=true, vib=false;
 
@@ -180,10 +196,11 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();show(b.dataset.go)});
 
 BREATHS.forEach(b=>{
-  const el=document.createElement('button');el.className='item';
+  const el=document.createElement('button');el.className='item'+(b.group==='B'?' b':'');
+  const ic=`<span class="ic">${ICON[b.id]||'・'}</span>`;
   el.innerHTML=b.group==='A'
-   ?`<span><span class="scene">${b.scene}</span><br><span class="bn">${b.name}</span></span><span class="arrow">›</span>`
-   :`<span><span class="scene">${b.name}</span><br><span class="bn">${b.scene}</span></span><span class="arrow">›</span>`;
+   ?`${ic}<span class="txt"><span class="scene">${b.scene}</span><span class="bn">${b.name}</span></span><span class="arrow">›</span>`
+   :`${ic}<span class="txt"><span class="scene">${b.name}</span><span class="bn">${b.scene}</span></span><span class="arrow">›</span>`;
   el.onclick=()=>openDetail(b);
   $(b.group==='A'?'listA':'listB').appendChild(el);
 });
@@ -207,47 +224,31 @@ $('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'O
 
 /* 音声ガイド：VOICEVOX（夜語トバリ）で書き出した audio/NN.wav を鳴らす。ファイルが無いときだけブラウザの読み上げ */
 const VOICE_MAP={"はじめます": "01", "おつかれさま": "02", "1": "03", "2": "04", "3": "05", "4": "06", "5": "07", "6": "08", "7": "09", "8": "10", "9": "11", "10": "12", "鼻から吸って": "13", "もう少しだけ吸い足す": "14", "口から、長〜く吐く": "15", "鼻から、静かに吸って": "16", "少しだけ吸い足す": "17", "音を出さずに、細く吐く": "18", "耳をふさいで、鼻から吸って": "19", "口を閉じて、「んー」と吐く": "20", "止めて": "21", "口から、ふーっと吐く": "22", "吸って": "23", "吐いて": "24", "舌から、すーっと吸って": "25", "口を閉じて、鼻から吐く": "26", "鼻から、大きく吸って": "27", "舌を出して、はーっと吐ききる": "28", "右をふさいで、左から吸って": "29", "左をふさいで、右から吐く": "30", "そのまま右から吸って": "31", "右をふさいで、左から吐く": "32", "ゆっくり吐く": "33", "吸って、お腹をふくらませる": "34", "吐いて、お腹をへこませる": "35"};
-/* スマホでは、タップのあと時間をおいて new Audio() を鳴らすと止められる。
-   「はじめる」を押した瞬間に AudioContext を起こし、声を全部読み込んでおいて、そこから鳴らす */
-let curAudio=null, actx=null, curSrc=null;
-const BUF={}, LOADING={};
+/* 声：<audio> を1つだけ使い回す。「はじめる」を押した瞬間に1回鳴らしておくと、そのあとも同じ要素で鳴らせる。
+   （Web Audio は iPhone のマナーモードで音が出ないので使わない） */
+const player=new Audio(); player.preload='auto';
+let curAudio=null;
 function unlockAudio(){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  if(!actx)actx=new AC();
-  if(actx.state==='suspended')actx.resume();
-  const s=actx.createBufferSource();s.buffer=actx.createBuffer(1,1,22050);s.connect(actx.destination);s.start(0);
+  player.muted=!voiceOn; player.src='audio/01.wav';
+  player.play().then(()=>{if(!voiceOn){player.pause();}player.muted=false;}).catch(()=>{player.muted=false;});
 }
-function loadVoice(n){
-  if(!actx||BUF[n]||LOADING[n])return LOADING[n];
-  LOADING[n]=fetch('audio/'+n+'.wav').then(r=>r.arrayBuffer())
-    .then(ab=>new Promise((ok,ng)=>actx.decodeAudioData(ab,ok,ng)))
-    .then(b=>{BUF[n]=b;}).catch(()=>{});
-  return LOADING[n];
-}
-function preloadFor(b){
-  const keys=['はじめます','おつかれさま'];
-  b.phases.forEach(p=>keys.push(p[0].replace('{n}','').replace(/…/g,'').trim()));
-  if(b.count)for(let i=1;i<=10;i++)keys.push(String(i));
-  keys.forEach(k=>{const n=VOICE_MAP[k];if(n)loadVoice(n);});
-}
+function preloadFor(b){}
 function stopVoice(){
-  if(curSrc){try{curSrc.stop();}catch(e){}curSrc=null;}
-  if(curAudio){curAudio.pause();curAudio=null;}
+  try{player.pause();}catch(e){}
   if('speechSynthesis' in window)speechSynthesis.cancel();
 }
 function say(t){
   if(!voiceOn)return;
   const key=t.replace(/…/g,'').trim();
-  stopVoice();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
   const n=VOICE_MAP[key];
-  if(n&&actx){
-    const play=()=>{const s=actx.createBufferSource();s.buffer=BUF[n];s.connect(actx.destination);s.start(0);curSrc=s;};
-    if(BUF[n]){play();return;}
-    const p=loadVoice(n);
-    if(p){p.then(()=>{if(running||key==='おつかれさま'){if(BUF[n])play();}});return;}
+  if(n){
+    try{player.pause();}catch(e){}
+    player.src='audio/'+n+'.wav';
+    player.currentTime=0;
+    player.play().catch(()=>tts(key));
+    return;
   }
-  if(n){const a=new Audio('audio/'+n+'.wav');curAudio=a;a.play().catch(()=>tts(key));return;}
   tts(key);
 }
 function tts(t){
@@ -266,7 +267,6 @@ function start(){
   const b=cur; running=true; show('run');
   let cycle=0, pi=0; const orb=$('orb');
   orb.style.transition='none'; orb.style.transform='scale(.6)';
-  say('はじめます');
   function step(){
     if(!running)return;
     if(pi>=b.phases.length){pi=0;cycle++;}
@@ -284,7 +284,7 @@ function start(){
     tick=setInterval(()=>{const r=(sec*1000-(performance.now()-t0))/1000;if(r>0)$('count').textContent=Math.ceil(r);},100);
     clearTimeout(timer); timer=setTimeout(()=>{pi++;step();},sec*1000);
   }
-  setTimeout(step,1200);
+  setTimeout(step,1600);
 }
 function stop(){running=false;clearTimeout(timer);clearInterval(tick);stopVoice();}
 function finish(){stop();say('おつかれさま');show('end');}
