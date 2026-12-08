@@ -75,6 +75,8 @@ h2.b{color:var(--gold)}
 .end .big{font-family:'Shippori Mincho',serif;font-size:32px;font-weight:600;color:var(--accent)}
 .bridge{margin-top:24px;background:var(--card);border:1px solid var(--thread-dim);border-radius:16px;padding:20px;text-align:left;font-size:19px}
 .bridge b{color:var(--accent)}
+.nb{display:inline-block}
+.phase .nb,.scene .nb,.bn .nb,.title .nb,.when .nb,.steps .nb{white-space:nowrap}
 .bridge a{display:inline-block;margin-top:12px;color:var(--thread);font-weight:700}
 .safety{font-size:16px;color:var(--ink-dim);text-align:center;margin-top:26px}
 .sig{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--thread-dim);margin-top:12px}
@@ -87,14 +89,14 @@ h2.b{color:var(--gold)}
 <section class="screen on" id="home">
   <header>
     <div class="brand">Re:Story</div>
-    <h1>イライラの場面で選ぶ呼吸</h1>
-    <p class="lead">いまの自分に近いものを、1つ選んでください</p>
+    <h1><span class="nb">イライラの場面で</span><span class="nb">選ぶ呼吸</span></h1>
+    <p class="lead"><span class="nb">いまの自分に</span><span class="nb">近いものを、</span><span class="nb">1つ選んでください</span></p>
   </header>
   <h2>いま、しのぎたい</h2>
   <div class="list" id="listA"></div>
-  <h2 class="b">ふだんから、押されにくい体に</h2>
+  <h2 class="b"><span class="nb">ふだんから、</span><span class="nb">押されにくい体に</span></h2>
   <div class="list" id="listB"></div>
-  <p class="safety">くらっとしたら、ふつうの呼吸に戻して休んでください。<br>医療の代わりではありません。</p>
+  <p class="safety"><span class="nb">くらっとしたら、</span><span class="nb">ふつうの呼吸に戻して</span><span class="nb">休んでください。</span><br><span class="nb">医療の代わりでは</span><span class="nb">ありません。</span></p>
   <div class="sig">BLUELOOM ／ 青鳥あおい</div>
   <div class="sig">音声：VOICEVOX:夜語トバリ</div>
 </section>
@@ -128,11 +130,11 @@ h2.b{color:var(--gold)}
 <section class="screen" id="end">
   <div class="end">
     <div class="big">おつかれさま</div>
-    <p class="lead">肩を一度、下ろしてください。</p>
+    <p class="lead"><span class="nb">肩を一度、</span><span class="nb">下ろしてください。</span></p>
     <div class="bridge">
       呼吸で、爆発の瞬間はしのげます。<br>
       でも、同じ場面でまたアラームは鳴ります。<br>
-      <b>なぜ鳴るのか。</b>あなたの「怒りスイッチ」を見つけるのが、講座A（Udemy）です。<br>
+      <b>なぜ鳴るのか。</b><span class="nb">あなたの</span><span class="nb">「怒りスイッチ」を</span><span class="nb">見つけるのが、</span><span class="nb">講座A（Udemy）です。</span><br>
       <a href="#" id="courseLink" target="_blank" rel="noopener">→ 講座Aを見る</a>
     </div>
     <div class="row" style="margin-top:22px">
@@ -151,12 +153,12 @@ const G = 'https://cdn.gamma.app/rt0qak7cglyk0i6/design-anything/';
 const BREATHS = [
  {id:'sigh', group:'A', scene:'カッとなる直前', name:'ため息呼吸', img:'img/01_sigh.png',
   steps:['鼻から吸う','もう少しだけ吸い足す','口から長〜く吐く'],
-  phases:[['鼻から吸って',2.5,1.0],['もう少しだけ吸い足す',1.5,1.1],['口から、長〜く吐く',6,.6]], cycles:3},
+  phases:[['鼻から吸って',2.5,1.0],['もう少しだけ|吸い足す',1.5,1.1],['口から、長〜く吐く',6,.6]], cycles:3},
  {id:'reset', group:'A', scene:'職場・家族の前で、バレずに', name:'ため息呼吸（30秒リセット）', img:'img/01_sigh.png',
   steps:['鼻から吸う','もう少しだけ吸い足す','口から長〜く吐く'],
   note:'目は開けたまま、音を出さずに細く吐きます。声はイヤホンで。',
   phases:[['鼻から、静かに吸って',2.5,1.0],['少しだけ吸い足す',1.5,1.08],['音を出さずに、細く吐く',6,.6]], cycles:2, voice:false},
- {id:'bhramari', group:'A', scene:'頭がぐるぐる止まらない', name:'ブラマリ（蜂の呼吸）', img:G+'OjSdr4mdkuIXIY32L6mBk/xvKTFPn1hOywX3GwBIFev.jpg',
+ {id:'bhramari', group:'A', scene:'頭がぐるぐる|止まらない', name:'ブラマリ（蜂の呼吸）', img:G+'OjSdr4mdkuIXIY32L6mBk/xvKTFPn1hOywX3GwBIFev.jpg',
   steps:['耳をふさいで、鼻から吸う','口を閉じて「んー」と吐く','頭や胸の響きを感じる'],
   phases:[['耳をふさいで、鼻から吸って',4,1.0],['口を閉じて、「んー」と吐く',8,.6]], cycles:5},
  {id:'478', group:'A', scene:'眠れない夜', name:'4-7-8呼吸', img:G+'QjkipRREk0hP3FFCGkjZt/SOELLKqZnGIfG8odGmn74.jpg',
@@ -165,17 +167,17 @@ const BREATHS = [
  {id:'susoku', group:'A', scene:'眠れない夜（数えたい人）', name:'数息観', img:G+'Zv9YEy4xqc5ht3Zhp1l1j/d0EscddIqizE60MAHI68p.jpg',
   steps:['目を閉じて楽に座る','吐くたびに1つ数える','10まで来たら1に戻る'],
   phases:[['吸って',4,.95],['吐いて… {n}',6,.65]], cycles:10, count:true},
- {id:'box', group:'A', scene:'固まって声が出ない', name:'ボックス呼吸', img:G+'VVKc6w3tAqiyoFuAIjFAF/vV8IEaytyBHaXb8Riun-u.jpg',
+ {id:'box', group:'A', scene:'固まって|声が出ない', name:'ボックス呼吸', img:G+'VVKc6w3tAqiyoFuAIjFAF/vV8IEaytyBHaXb8Riun-u.jpg',
   steps:['足の裏を床につける','吸う・止める・吐く・止める（各4つ）','四角を4周'],
   phases:[['吸って',4,1.0],['止めて',4,1.0],['吐いて',4,.6],['止めて',4,.6]], cycles:4},
- {id:'sitali', group:'A', scene:'体がカーッと熱い・ほてる', name:'シータリー（冷ます呼吸）', img:G+'9LNf8E3Pp6rhCjiOGsxZR/4uABxfSNcT6P5IMS1aGBK.jpg',
+ {id:'sitali', group:'A', scene:'体がカーッと熱い・|ほてる', name:'シータリー（冷ます呼吸）', img:G+'9LNf8E3Pp6rhCjiOGsxZR/4uABxfSNcT6P5IMS1aGBK.jpg',
   steps:['舌を丸めてストローに','舌から、すーっと吸う','口を閉じて鼻から吐く'],
   note:'舌が丸まらない人は、歯のすき間から吸ってもOK。',
   phases:[['舌から、すーっと吸って',4,1.0],['口を閉じて、鼻から吐く',6,.6]], cycles:5},
  {id:'lion', group:'A', scene:'吐き出したい（一人の場所で）', name:'ライオンの呼吸', img:G+'c4pE20gK9HnT7TPi4OFuA/Q6U8m230Nz6iW0shAQPQA.jpg',
   steps:['手を膝に、指を広げる','鼻から吸う','舌を出して「はーっ」と吐ききる'],
   phases:[['鼻から、大きく吸って',4,1.05],['舌を出して、はーっと吐ききる',3,.55]], cycles:3},
- {id:'nadi', group:'A', scene:'胸がざわざわ落ち着かない', name:'交互鼻呼吸', img:G+'EaEkKVk5POp3i8r5DpHb1/zSV8dVio_0L9Xwt6Lhh8a.jpg',
+ {id:'nadi', group:'A', scene:'胸がざわざわ|落ち着かない', name:'交互鼻呼吸', img:G+'EaEkKVk5POp3i8r5DpHb1/zSV8dVio_0L9Xwt6Lhh8a.jpg',
   steps:['右をふさいで左から吸う','左をふさいで右から吐く','右から吸って左から吐く'],
   phases:[['右をふさいで、左から吸って',5,1.0],['左をふさいで、右から吐く',6,.6],['そのまま右から吸って',5,1.0],['右をふさいで、左から吐く',6,.6]], cycles:5},
  {id:'long', group:'B', scene:'吸うより長く吐く', name:'ロングエクスヘイル', img:G+'GUiv7dkLEPhXZgHZwJ0pw/bkt8zsLwQTA4SXIr5yFqt.jpg',
@@ -196,26 +198,30 @@ let cur=null, running=false, timer=null, tick=null, voiceOn=true, vib=false;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stop();show(b.dataset.go)});
 
+/* 改行は「、」「（」と | の位置でだけ。かたまりの途中では折り返さない */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function chunks(s){return String(s).replace(/、/g,'、|').replace(/（/g,'|（').replace(/：/g,'：|').replace(/。(?=.)/g,'。|').split('|').filter(x=>x).map(x=>'<span class="nb">'+esc(x)+'</span>').join('');}
+function plain(s){return String(s).replace(/\|/g,'');}
 BREATHS.forEach(b=>{
   const el=document.createElement('button');el.className='item'+(b.group==='B'?' b':'');
   const ic=`<span class="ic">${ICON[b.id]||'・'}</span>`;
   el.innerHTML=b.group==='A'
-   ?`${ic}<span class="txt"><span class="scene">${b.scene}</span><span class="bn">${b.name}</span></span><span class="arrow">›</span>`
-   :`${ic}<span class="txt"><span class="scene">${b.name}</span><span class="bn">${b.scene}</span></span><span class="arrow">›</span>`;
+   ?`${ic}<span class="txt"><span class="scene">${chunks(b.scene)}</span><span class="bn">${chunks(b.name)}</span></span><span class="arrow">›</span>`
+   :`${ic}<span class="txt"><span class="scene">${chunks(b.name)}</span><span class="bn">${chunks(b.scene)}</span></span><span class="arrow">›</span>`;
   el.onclick=()=>openDetail(b);
   $(b.group==='A'?'listA':'listB').appendChild(el);
 });
 
 function illustHTML(b){
-  const steps='<ol class="steps">'+b.steps.map((s,i)=>`<li>${'①②③'[i]} ${s}</li>`).join('')+'</ol>';
-  return `<img src="${b.img}" alt="${b.name}のやり方" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.fb))" data-fb='${steps.replace(/'/g,"&#39;")}'>`;
+  const steps='<ol class="steps">'+b.steps.map((s,i)=>`<li>${'①②③'[i]} ${chunks(s)}</li>`).join('')+'</ol>';
+  return `<img src="${b.img}" alt="${plain(b.name)}のやり方" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.fb))" data-fb='${steps.replace(/'/g,"&#39;")}'>`;
 }
 function openDetail(b){
   cur=b;
-  $('dTitle').textContent=b.name;
-  $('dWhen').textContent=b.group==='A'?'こんなとき：'+b.scene:b.scene;
+  $('dTitle').innerHTML=chunks(b.name);
+  $('dWhen').innerHTML=chunks(b.group==='A'?'こんなとき：'+b.scene:b.scene);
   $('dIllust').innerHTML=illustHTML(b);
-  $('dNote').textContent=b.note||'';
+  $('dNote').innerHTML=chunks(b.note||'');
   voiceOn=b.voice!==false; syncVoice();
   show('detail');
 }
@@ -246,7 +252,7 @@ function stopVoice(){
 }
 function say(t){
   if(!voiceOn)return;
-  const key=t.replace(/…/g,'').trim();
+  const key=plain(t).replace(/…/g,'').trim();
   if('speechSynthesis' in window)speechSynthesis.cancel();
   const n=VOICE_MAP[key];
   if(n){
@@ -282,7 +288,7 @@ function start(){
     const [label,sec,scale]=b.phases[pi];
     const n=(cycle%10)+1;
     const text=label.replace('{n}',b.count?n:'');
-    $('phase').textContent=text;
+    $('phase').innerHTML=chunks(text);
     $('cyc').textContent=b.count?'':(cycle+1)+' / '+b.cycles+' 回';
     /* 1回目はくわしい声。2回目からは短い声にして、息の時間を残す（交互鼻呼吸は左右があるので毎回くわしく） */
     let cue=text;
