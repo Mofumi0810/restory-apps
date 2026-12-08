@@ -81,6 +81,7 @@ h2{font-size:14px;color:var(--acc);margin:22px 0 10px;letter-spacing:.08em}
   <div class="list" id="listB"></div>
   <p class="safety">くらっとしたら、ふつうの呼吸に戻して休んでください。<br>医療の代わりではありません。</p>
   <div class="sig">BLUELOOM ／ 青鳥あおい</div>
+  <div class="sig">音声：VOICEVOX:夜語トバリ</div>
 </section>
 
 <!-- 2 呼吸の説明：イラスト＋はじめる -->
@@ -201,14 +202,24 @@ function openDetail(b){
   show('detail');
 }
 function syncVoice(){$('voiceBtn').textContent='声 '+(voiceOn?'ON':'OFF');$('voiceBtn').classList.toggle('on',voiceOn);}
-$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)speechSynthesis.cancel();};
+$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn){speechSynthesis.cancel();if(curAudio)curAudio.pause();}};
 $('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'OFF');$('vibBtn').classList.toggle('on',vib);if(vib&&navigator.vibrate)navigator.vibrate(40);};
 
-/* 音声ガイド：いまはブラウザの読み上げ。みきさんの声を録ったら差し替える */
+/* 音声ガイド：VOICEVOX（夜語トバリ）で書き出した audio/NN.wav を鳴らす。ファイルが無いときだけブラウザの読み上げ */
+const VOICE_MAP={"はじめます": "01", "おつかれさま": "02", "1": "03", "2": "04", "3": "05", "4": "06", "5": "07", "6": "08", "7": "09", "8": "10", "9": "11", "10": "12", "鼻から吸って": "13", "もう少しだけ吸い足す": "14", "口から、長〜く吐く": "15", "鼻から、静かに吸って": "16", "少しだけ吸い足す": "17", "音を出さずに、細く吐く": "18", "耳をふさいで、鼻から吸って": "19", "口を閉じて、「んー」と吐く": "20", "止めて": "21", "口から、ふーっと吐く": "22", "吸って": "23", "吐いて": "24", "舌から、すーっと吸って": "25", "口を閉じて、鼻から吐く": "26", "鼻から、大きく吸って": "27", "舌を出して、はーっと吐ききる": "28", "右をふさいで、左から吸って": "29", "左をふさいで、右から吐く": "30", "そのまま右から吸って": "31", "右をふさいで、左から吐く": "32", "ゆっくり吐く": "33", "吸って、お腹をふくらませる": "34", "吐いて、お腹をへこませる": "35"};
+let curAudio=null;
 function say(t){
-  if(!voiceOn||!('speechSynthesis' in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t.replace(/[〜…]/g,''));u.lang='ja-JP';u.rate=.85;u.pitch=1;
+  if(!voiceOn)return;
+  const key=t.replace(/…/g,'').trim();
+  if(curAudio){curAudio.pause();curAudio=null;}
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const n=VOICE_MAP[key];
+  if(n){const a=new Audio('audio/'+n+'.wav');curAudio=a;a.play().catch(()=>tts(key));a.onerror=()=>tts(key);return;}
+  tts(key);
+}
+function tts(t){
+  if(!('speechSynthesis' in window))return;
+  const u=new SpeechSynthesisUtterance(t.replace(/[〜…]/g,''));u.lang='ja-JP';u.rate=.85;
   const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ja'));if(v)u.voice=v;
   speechSynthesis.speak(u);
 }
@@ -242,7 +253,7 @@ function start(){
   }
   setTimeout(step,1200);
 }
-function stop(){running=false;clearTimeout(timer);clearInterval(tick);if('speechSynthesis' in window)speechSynthesis.cancel();}
+function stop(){running=false;clearTimeout(timer);clearInterval(tick);if(curAudio){curAudio.pause();curAudio=null;}if('speechSynthesis' in window)speechSynthesis.cancel();}
 function finish(){stop();say('おつかれさま');show('end');}
 $('courseLink').href=COURSE_URL;
 </script>
