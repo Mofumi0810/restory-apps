@@ -98,7 +98,7 @@ h2.b{color:var(--gold)}
   <div class="list" id="listB"></div>
   <p class="safety"><span class="nb">くらっとしたら、</span><span class="nb">ふつうの呼吸に戻して</span><span class="nb">休んでください。</span><br><span class="nb">医療の代わりでは</span><span class="nb">ありません。</span></p>
   <div class="sig">BLUELOOM ／ 青鳥あおい</div>
-  <div class="sig">音声：VOICEVOX:夜語トバリ</div>
+  <div class="sig">音声：ElevenLabs（Fumi）</div>
 </section>
 
 <!-- 2 呼吸の説明：イラスト＋はじめる -->
@@ -231,17 +231,19 @@ $('voiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)stopVoice();
 $('runVoiceBtn').onclick=()=>{voiceOn=!voiceOn;syncVoice();if(!voiceOn)stopVoice();};
 $('vibBtn').onclick=()=>{vib=!vib;$('vibBtn').textContent='振動 '+(vib?'ON':'OFF');$('vibBtn').classList.toggle('on',vib);if(vib&&navigator.vibrate)navigator.vibrate(40);};
 
-/* 音声ガイド：VOICEVOX（夜語トバリ）で書き出した audio/NN.wav を鳴らす。ファイルが無いときだけブラウザの読み上げ */
+/* 音声ガイド：ElevenLabs（Fumi）で書き出した audio/fumi/NN.mp3 を鳴らす。ファイルが無いときだけブラウザの読み上げ。
+   前の VOICEVOX（夜語トバリ）の声は audio/NN.wav に残してある。戻すときは VDIR='audio/'・VEXT='.wav' にする */
+const VDIR='audio/fumi/', VEXT='.mp3';
 const VOICE_MAP={"はじめます": "01", "おつかれさま": "02", "1": "03", "2": "04", "3": "05", "4": "06", "5": "07", "6": "08", "7": "09", "8": "10", "9": "11", "10": "12", "鼻から吸って": "13", "もう少しだけ吸い足す": "14", "口から、長〜く吐く": "15", "鼻から、静かに吸って": "16", "少しだけ吸い足す": "17", "音を出さずに、細く吐く": "18", "耳をふさいで、鼻から吸って": "19", "口を閉じて、「んー」と吐く": "20", "止めて": "21", "口から、ふーっと吐く": "22", "吸って": "23", "吐いて": "24", "舌から、すーっと吸って": "25", "口を閉じて、鼻から吐く": "26", "鼻から、大きく吸って": "27", "舌を出して、はーっと吐ききる": "28", "右をふさいで、左から吸って": "29", "左をふさいで、右から吐く": "30", "そのまま右から吸って": "31", "右をふさいで、左から吐く": "32", "ゆっくり吐く": "33", "吸って、お腹をふくらませる": "34", "吐いて、お腹をへこませる": "35", "#HUM": "36"};
 /* 声：<audio> を1つだけ使い回す。「はじめる」を押した瞬間に1回鳴らしておくと、そのあとも同じ要素で鳴らせる。
    （Web Audio は iPhone のマナーモードで音が出ないので使わない） */
 const player=new Audio(); player.preload='auto';
 const AFTER={'20':'36'}; /* 20 の声が終わったら 36（んーー）を続ける */
 let nextClip=null;
-player.addEventListener('ended',()=>{if(nextClip&&voiceOn&&running){const n=nextClip;nextClip=null;player.src='audio/'+n+'.wav';player.play().catch(()=>{});}else{nextClip=null;}});
+player.addEventListener('ended',()=>{if(nextClip&&voiceOn&&running){const n=nextClip;nextClip=null;player.src=VDIR+n+VEXT;player.play().catch(()=>{});}else{nextClip=null;}});
 let curAudio=null;
 function unlockAudio(){
-  player.muted=!voiceOn; player.src='audio/01.wav';
+  player.muted=!voiceOn; player.src=VDIR+'01'+VEXT;
   player.play().then(()=>{if(!voiceOn){player.pause();}player.muted=false;}).catch(()=>{player.muted=false;});
 }
 function preloadFor(b){}
@@ -258,7 +260,7 @@ function say(t){
   if(n){
     try{player.pause();}catch(e){}
     nextClip=AFTER[n]||null;
-    player.src='audio/'+n+'.wav';
+    player.src=VDIR+n+VEXT;
     player.currentTime=0;
     player.play().catch(()=>tts(key));
     return;
