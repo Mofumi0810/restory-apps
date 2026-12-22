@@ -20,9 +20,10 @@ body{
   background:radial-gradient(120% 90% at 50% 0%, var(--night2) 0%, var(--night) 60%) fixed;
   color:var(--ink);font-family:'Zen Kaku Gothic New',system-ui,sans-serif;
   padding:20px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;
-  font-weight:500;line-height:1.75;font-size:20px;
+  font-weight:700;line-height:1.75;font-size:20px;
 }
-button,input,textarea{font-family:inherit;color:inherit}
+button,input,textarea{font-family:inherit;color:inherit;font-weight:inherit}
+.nb{display:inline-block}
 header{text-align:center;margin:10px 0 18px}
 .brand{font-size:16px;letter-spacing:.3em;color:var(--ink-dim)}
 h1{font-weight:700;font-size:29px;letter-spacing:.08em;margin-top:6px;color:var(--accent)}
@@ -69,7 +70,7 @@ textarea{min-height:64px;resize:vertical}
 <header>
   <div class="brand">更年期ナースあおい</div>
   <h1>1週間の〇つけシート</h1>
-  <p class="lead">あれもこれもやらなくて大丈夫。<br>まずは1つだけ、1週間。</p>
+  <p class="lead"><span class="nb">あれもこれも</span><span class="nb">やらなくて大丈夫。</span><br><span class="nb">まずは1つだけ、</span><span class="nb">1週間。</span></p>
 </header>
 
 <h2>私のタイプ</h2>
@@ -110,18 +111,18 @@ textarea{min-height:64px;resize:vertical}
   <textarea id="notice" placeholder="眠り・気持ち・体で気づいたこと"></textarea>
 </div>
 
-<p class="saved">書いたものは、自動で、このスマホの中だけに残ります。<br>あおいにも、ほかの人にも見えません。</p>
-<p class="line">やってみたら、公式LINEで教えてね🌷</p>
-<p class="note">これは病気の診断ではありません。<br>動悸や、いつもと違う出血があるときは、まず病院へ。</p>
+<p class="saved"><span class="nb">書いたものは、</span><span class="nb">自動で、</span><span class="nb">このスマホの中だけに</span><span class="nb">残ります。</span><br><span class="nb">あおいにも、</span><span class="nb">ほかの人にも</span><span class="nb">見えません。</span></p>
+<p class="line"><span class="nb">やってみたら、</span><span class="nb">公式LINEで教えてね🌷</span></p>
+<p class="note"><span class="nb">これは病気の</span><span class="nb">診断ではありません。</span><br><span class="nb">動悸や、</span><span class="nb">いつもと違う出血が</span><span class="nb">あるときは、</span><span class="nb">まず病院へ。</span></p>
 <button class="reset" id="reset">はじめから書き直す</button>
 
 <script>
 const KEY='aoi-record-v1';
 const BREATH='https://apps.blueloom.jp/breath-scene.html';
 const TYPES={
-  vata:{first:'4-7-8呼吸',how:'鼻から4つで吸う → 7つ止める → 口から8つで、ふーっと吐く。これを4回。眠れない夜に、布団の中で。'},
-  pitta:{first:'シータリー（冷ます呼吸）',how:'舌を丸めてストローにする → 舌から、すーっと吸う → 口を閉じて鼻から吐く。これを5回。舌が丸まらない人は、歯のすき間から吸ってもOK。'},
-  kapha:{first:'ライオンの呼吸',how:'手を膝において指を広げる → 鼻から大きく吸う → 舌を出して「はーっ」と吐ききる。これを3回。ひとりの場所で。'}
+  vata:{first:'4-7-8呼吸',how:'鼻から4つで吸う<br>→ 7つ止める<br>→ 口から8つで、ふーっと吐く<br>これを4回。<br><span class="nb">眠れない夜に、</span><span class="nb">布団の中で。</span>'},
+  pitta:{first:'シータリー（冷ます呼吸）',how:'舌を丸めて、ストローにする<br>→ 舌から、すーっと吸う<br>→ 口を閉じて、鼻から吐く<br>これを5回。<br><span class="nb">舌が丸まらない人は、</span><span class="nb">歯のすき間から</span><span class="nb">吸ってもOK。</span>'},
+  kapha:{first:'ライオンの呼吸',how:'手を膝において、指を広げる<br>→ 鼻から大きく吸う<br>→ 舌を出して「はーっ」と吐ききる<br>これを3回。<br>ひとりの場所で。'}
 };
 const $=id=>document.getElementById(id);
 let s=load();
