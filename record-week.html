@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>1週間の〇つけシート｜更年期ナースあおい</title>
+<meta name="theme-color" content="#141b2e">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 見た目は呼吸アプリ（breath.html）に合わせる：夜の紺・明朝の見出し・糸の青 */
+:root{
+  --night:#141b2e; --night2:#1c2540; --card:#222c4a; --card2:#28345a;
+  --thread:#7fa8d9; --thread-dim:#3a4a6e;
+  --ink:#eef2f8; --ink-dim:#b4bed2; --accent:#c9d9f0; --gold:#e6c98a;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  background:radial-gradient(120% 90% at 50% 0%, var(--night2) 0%, var(--night) 60%) fixed;
+  color:var(--ink);font-family:'Zen Kaku Gothic New',system-ui,sans-serif;
+  padding:20px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;
+  line-height:1.7;font-size:18px;
+}
+button,input,textarea{font-family:inherit;color:inherit}
+header{text-align:center;margin:10px 0 18px}
+.brand{font-size:13px;letter-spacing:.3em;color:var(--ink-dim)}
+h1{font-family:'Shippori Mincho',serif;font-weight:600;font-size:27px;letter-spacing:.08em;margin-top:6px;color:var(--accent)}
+.lead{font-size:16px;color:var(--ink-dim);margin-top:6px}
+h2{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:600;color:var(--thread);margin:26px 0 10px;letter-spacing:.06em}
+.card{background:var(--card);border:1px solid var(--thread-dim);border-radius:16px;padding:16px}
+.types{display:flex;flex-direction:column;gap:10px}
+.type{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--thread-dim);border-left:6px solid var(--thread-dim);
+  border-radius:14px;padding:14px 16px;font-size:18px;cursor:pointer}
+.type small{color:var(--ink-dim);font-size:14px;margin-left:auto}
+.type.on{border-left-color:var(--gold);background:var(--card2)}
+.type.on::after{content:'〇';color:var(--gold);font-weight:700;margin-left:10px}
+label.f{display:block;font-size:15px;color:var(--ink-dim);margin:12px 0 6px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=date],textarea{width:100%;background:var(--night);border:1px solid var(--thread-dim);
+  border-radius:10px;padding:10px 12px;font-size:17px}
+textarea{min-height:64px;resize:vertical}
+.score{display:flex;align-items:center;gap:12px}
+.score input{flex:1;accent-color:var(--gold)}
+.score b{font-size:26px;color:var(--gold);min-width:2.4em;text-align:right}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-dim)}
+.how{font-size:15px;color:var(--ink-dim);margin-top:10px}
+.how a{color:var(--thread)}
+.day{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--thread-dim);
+  border-radius:14px;padding:12px;margin-bottom:10px}
+.mark{flex:none;width:58px;height:58px;border-radius:50%;border:2px dashed var(--thread-dim);background:transparent;
+  font-size:30px;line-height:1;color:var(--gold);cursor:pointer}
+.mark.on{border:2px solid var(--gold);background:rgba(230,201,138,.12)}
+.day .body{flex:1;min-width:0}
+.day .t{font-size:15px;color:var(--thread);margin-bottom:4px}
+.day textarea{min-height:44px;font-size:16px}
+.count{text-align:center;font-size:17px;margin:6px 0 0;color:var(--accent)}
+.diff{text-align:center;font-size:17px;color:var(--gold);margin-top:10px;min-height:1.7em}
+.saved{text-align:center;font-size:13px;color:var(--ink-dim);margin-top:22px}
+.line{text-align:center;font-size:17px;margin-top:20px}
+.note{text-align:center;font-size:12px;color:var(--ink-dim);margin-top:10px}
+.reset{display:block;margin:18px auto 0;background:none;border:1px solid var(--thread-dim);border-radius:10px;
+  padding:6px 14px;font-size:13px;color:var(--ink-dim);cursor:pointer}
+.reset.warn{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">更年期ナースあおい</div>
+  <h1>1週間の〇つけシート</h1>
+  <p class="lead">あれもこれもやらなくて大丈夫。<br>まずは1つだけ、1週間。</p>
+</header>
+
+<h2>私のタイプ</h2>
+<div class="types" id="types">
+  <button class="type" data-t="vata">ヴァータ（風）<small>冷える・眠れない・痛む</small></button>
+  <button class="type" data-t="pitta">ピッタ（火）<small>ほてる・イライラ</small></button>
+  <button class="type" data-t="kapha">カパ（水と土）<small>だるい・むくむ</small></button>
+</div>
+
+<h2>最初の1つ</h2>
+<div class="card">
+  <input type="text" id="first" placeholder="例：4-7-8呼吸">
+  <p class="how" id="how"></p>
+</div>
+
+<h2>始める前に</h2>
+<div class="card">
+  <label class="f" for="trouble">いちばん困っていること</label>
+  <input type="text" id="trouble" placeholder="例：夜中に目が覚める">
+  <label class="f">そのつらさは、いま何点？</label>
+  <div class="score"><input type="range" id="before" min="0" max="10" step="1"><b id="beforeV">-</b></div>
+  <div class="scale"><span>0 なんともない</span><span>10 いちばんつらい</span></div>
+  <label class="f" for="start">始める日</label>
+  <input type="date" id="start">
+</div>
+
+<h2>やったら〇</h2>
+<div id="days"></div>
+<p class="count" id="count"></p>
+
+<h2>1週間たったら</h2>
+<div class="card">
+  <label class="f">そのつらさは、いま何点？</label>
+  <div class="score"><input type="range" id="after" min="0" max="10" step="1"><b id="afterV">-</b></div>
+  <div class="scale"><span>0 なんともない</span><span>10 いちばんつらい</span></div>
+  <p class="diff" id="diff"></p>
+  <label class="f" for="notice">気づいたこと</label>
+  <textarea id="notice" placeholder="眠り・気持ち・体で気づいたこと"></textarea>
+</div>
+
+<p class="saved">書いたものは、自動で、このスマホの中だけに残ります。<br>あおいにも、ほかの人にも見えません。</p>
+<p class="line">やってみたら、公式LINEで教えてね🌷</p>
+<p class="note">これは病気の診断ではありません。<br>動悸や、いつもと違う出血があるときは、まず病院へ。</p>
+<button class="reset" id="reset">はじめから書き直す</button>
+
+<script>
+const KEY='aoi-record-v1';
+const BREATH='https://apps.blueloom.jp/breath-scene.html';
+const TYPES={
+  vata:{first:'4-7-8呼吸',how:'鼻から4つで吸う → 7つ止める → 口から8つで、ふーっと吐く。これを4回。眠れない夜に、布団の中で。'},
+  pitta:{first:'シータリー（冷ます呼吸）',how:'舌を丸めてストローにする → 舌から、すーっと吸う → 口を閉じて鼻から吐く。これを5回。舌が丸まらない人は、歯のすき間から吸ってもOK。'},
+  kapha:{first:'ライオンの呼吸',how:'手を膝において指を広げる → 鼻から大きく吸う → 舌を出して「はーっ」と吐ききる。これを3回。ひとりの場所で。'}
+};
+const $=id=>document.getElementById(id);
+let s=load();
+
+function load(){
+  try{const v=JSON.parse(localStorage.getItem(KEY));if(v)return v;}catch(e){}
+  const q=new URLSearchParams(location.search).get('type');
+  const t=TYPES[q]?q:'';
+  return {type:t,first:t?TYPES[t].first:'',trouble:'',before:null,after:null,
+    start:new Date().toISOString().slice(0,10),days:[0,0,0,0,0,0,0],memos:['','','','','','',''],notice:''};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+
+function renderType(){
+  document.querySelectorAll('.type').forEach(b=>b.classList.toggle('on',b.dataset.t===s.type));
+  const t=TYPES[s.type];
+  $('how').innerHTML=t?(t.how+'<br><a href="'+BREATH+'" target="_blank" rel="noopener">呼吸のアプリで、いっしょに数える →</a>'):'';
+}
+function dateLabel(i){
+  if(!s.start)return '';
+  const d=new Date(s.start+'T00:00:00');d.setDate(d.getDate()+i);
+  return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）';
+}
+function renderDays(){
+  const box=$('days');box.innerHTML='';
+  for(let i=0;i<7;i++){
+    const row=document.createElement('div');row.className='day';
+    const m=document.createElement('button');m.className='mark'+(s.days[i]?' on':'');m.textContent=s.days[i]?'〇':'';
+    m.setAttribute('aria-label',(i+1)+'日目にやった');
+    m.onclick=()=>{s.days[i]=s.days[i]?0:1;save();renderDays();};
+    const b=document.createElement('div');b.className='body';
+    const t=document.createElement('div');t.className='t';t.textContent=(i+1)+'日目　'+dateLabel(i);
+    const ta=document.createElement('textarea');ta.placeholder='ひとことメモ';ta.value=s.memos[i];
+    ta.oninput=()=>{s.memos[i]=ta.value;save();};
+    b.append(t,ta);row.append(m,b);box.append(row);
+  }
+  const n=s.days.reduce((a,b)=>a+b,0);
+  $('count').textContent=n?('〇は '+n+' こ'+(n>=7?'。1週間、続きました🌷':'')):'';
+}
+function renderScores(){
+  ['before','after'].forEach(k=>{
+    $(k).value=s[k]===null?5:s[k];
+    $(k+'V').textContent=s[k]===null?'-':s[k];
+  });
+  if(s.before!==null&&s.after!==null){
+    const d=s.before-s.after;
+    $('diff').textContent=d>0?('始める前より '+d+' 点、軽くなりました'):d===0?'始める前と同じ点です':('始める前より '+(-d)+' 点、つらくなっています');
+  }else $('diff').textContent='';
+}
+function renderAll(){
+  renderType();
+  $('first').value=s.first;$('trouble').value=s.trouble;$('start').value=s.start;$('notice').value=s.notice;
+  renderScores();renderDays();
+}
+
+document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
+  const prev=TYPES[s.type];
+  s.type=b.dataset.t;
+  if(!s.first||(prev&&s.first===prev.first))s.first=TYPES[s.type].first;
+  save();renderAll();
+});
+$('first').oninput=e=>{s.first=e.target.value;save();};
+$('trouble').oninput=e=>{s.trouble=e.target.value;save();};
+$('notice').oninput=e=>{s.notice=e.target.value;save();};
+$('start').onchange=e=>{s.start=e.target.value;save();renderDays();};
+['before','after'].forEach(k=>$(k).oninput=e=>{s[k]=+e.target.value;save();renderScores();});
+let armed=false;
+$('reset').onclick=()=>{
+  if(!armed){armed=true;$('reset').textContent='もう一度押すと、全部消えます';$('reset').classList.add('warn');
+    setTimeout(()=>{armed=false;$('reset').textContent='はじめから書き直す';$('reset').classList.remove('warn');},4000);return;}
+  localStorage.removeItem(KEY);location.href=location.pathname;
+};
+renderAll();
+</script>
+</body>
+</html>
