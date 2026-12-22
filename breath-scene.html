@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Re:Story 呼吸 — イライラの場面で選ぶ呼吸</title>
 <link rel="manifest" href="manifest-breath.webmanifest">
-<meta name="theme-color" content="#141b2e">
+<meta name="theme-color" content="#fbf7f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="呼吸">
 <link rel="apple-touch-icon" href="icon-breath-apple.png">
 <link rel="icon" type="image/png" href="icon-breath-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 見た目は、最初に作った呼吸アプリ（breath.html）に合わせる：夜の紺・明朝の見出し・糸の青 */
+/* 2026-12-22 本人「色が暗すぎるので明るく」「文字は明朝はなし」：生成りの明るい地・ゴシック・糸の青 */
 :root{
-  --night:#141b2e; --night2:#1c2540; --card:#222c4a; --card2:#28345a;
-  --thread:#7fa8d9; --thread-dim:#3a4a6e;
-  --ink:#eef2f8; --ink-dim:#b4bed2; --accent:#c9d9f0; --gold:#e6c98a;
+  --night:#fffdf9; --night2:#fbf7f0; --card:#ffffff; --card2:#eef3f9;
+  --thread:#4a78b0; --thread-dim:#dde3ec;
+  --ink:#2f3446; --ink-dim:#6a7186; --accent:#2c4774; --gold:#c47d1e;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
@@ -31,9 +31,9 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .screen{display:none}.screen.on{display:block}
 header{text-align:center;margin:10px 0 20px}
 .brand{font-size:14px;letter-spacing:.35em;color:var(--ink-dim)}
-h1{font-family:'Shippori Mincho',serif;font-weight:600;font-size:28px;letter-spacing:.08em;margin-top:6px;color:var(--accent);line-height:1.5}
+h1{font-weight:700;font-size:28px;letter-spacing:.08em;margin-top:6px;color:var(--accent);line-height:1.5}
 .lead{font-size:18px;color:var(--ink-dim);margin-top:6px}
-h2{font-family:'Shippori Mincho',serif;font-size:21px;font-weight:600;color:var(--thread);margin:28px 0 12px;letter-spacing:.08em}
+h2{font-weight:700;font-size:21px;font-weight:700;color:var(--thread);margin:28px 0 12px;letter-spacing:.08em}
 h2.b{color:var(--gold)}
 .list{display:flex;flex-direction:column;gap:10px}
 .item{display:flex;align-items:center;gap:14px;text-align:left;width:100%;
@@ -47,17 +47,17 @@ h2.b{color:var(--gold)}
 .item .bn{display:block;font-size:17px;color:var(--ink-dim);margin-top:2px}
 .item .arrow{color:var(--thread);font-size:28px}
 .back{background:none;border:none;color:var(--ink-dim);font-size:19px;padding:6px 0}
-.title{font-family:'Shippori Mincho',serif;font-size:29px;font-weight:600;color:var(--accent);margin:8px 0 4px}
+.title{font-weight:700;font-size:29px;font-weight:700;color:var(--accent);margin:8px 0 4px}
 .when{font-size:18px;color:var(--ink-dim)}
 .illust{margin:16px 0;background:#f6f2ea;color:#2e2d2a;border-radius:16px;overflow:hidden}
 .illust img{display:block;width:100%;height:auto}
 .steps{padding:16px 18px;font-size:20px}
 .steps li{list-style:none;margin:6px 0}
 .note{font-size:17px;color:var(--ink-dim);margin:-4px 2px 12px}
-.go{display:block;width:100%;font-family:'Shippori Mincho',serif;font-weight:600;font-size:22px;letter-spacing:.25em;
+.go{display:block;width:100%;font-weight:700;font-size:22px;letter-spacing:.25em;
   padding:18px;border-radius:999px;border:1px solid var(--thread);color:var(--night);
   background:linear-gradient(180deg,var(--accent),var(--thread))}
-.go.ghost{background:transparent;color:var(--ink-dim);border-color:var(--thread-dim)}
+.go.ghost{background:transparent;color:var(--ink-dim);border-color:#c9d1dd}
 .row{display:flex;gap:10px;justify-content:center;margin:16px 0}
 .tgl{border:1px solid var(--thread-dim);background:transparent;border-radius:999px;font-size:17px;padding:12px 20px;color:var(--ink-dim)}
 .tgl.on{border-color:var(--thread);color:var(--ink);background:rgba(127,168,217,.12)}
@@ -65,21 +65,21 @@ h2.b{color:var(--gold)}
 .orbwrap{position:relative;width:min(84vw,340px);height:min(84vw,340px);display:flex;align-items:center;justify-content:center}
 .label{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:0 8px}
 .orb{position:absolute;inset:0;border-radius:50%;transform:scale(.6);
-  background:radial-gradient(circle at 38% 32%, rgba(201,217,240,.40), rgba(127,168,217,.14) 60%, rgba(127,168,217,.04));
-  border:2px solid rgba(127,168,217,.55)}
-.phase{font-family:'Shippori Mincho',serif;font-size:30px;font-weight:600;letter-spacing:.02em;text-align:center;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(20,27,46,.8)}
+  background:radial-gradient(circle at 38% 32%, rgba(201,217,240,.75), rgba(127,168,217,.28) 60%, rgba(127,168,217,.10));
+  border:2px solid rgba(74,120,176,.55)}
+.phase{font-weight:700;font-size:30px;font-weight:700;letter-spacing:.02em;text-align:center;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(255,253,249,.9)}
 .count{font-size:24px;color:var(--accent);margin-top:4px;font-variant-numeric:tabular-nums}
 .cyc{margin-top:18px;font-size:18px;color:var(--ink-dim);letter-spacing:.1em}
 .link{background:none;border:none;color:var(--thread);font-size:18px;text-decoration:underline;margin-top:12px}
 .end{text-align:center;padding:30px 6px}
-.end .big{font-family:'Shippori Mincho',serif;font-size:32px;font-weight:600;color:var(--accent)}
+.end .big{font-weight:700;font-size:32px;font-weight:700;color:var(--accent)}
 .bridge{margin-top:24px;background:var(--card);border:1px solid var(--thread-dim);border-radius:16px;padding:20px;text-align:left;font-size:19px}
 .bridge b{color:var(--accent)}
 .nb{display:inline-block}
 .phase .nb,.scene .nb,.bn .nb,.title .nb,.when .nb,.steps .nb{white-space:nowrap}
 .bridge a{display:inline-block;margin-top:12px;color:var(--thread);font-weight:700}
 .safety{font-size:16px;color:var(--ink-dim);text-align:center;margin-top:26px}
-.sig{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--thread-dim);margin-top:12px}
+.sig{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--ink-dim);margin-top:12px}
 @media (prefers-reduced-motion: reduce){.orb{transition:none!important}}
 </style>
 </head>
